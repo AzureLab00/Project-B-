@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Surprise for Ain</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --env-color: #ff8e91;
+    --env-dark: #f06292;
+    --paper-white: #f9f9f9;
+    --text-color: #444;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Wrapper */
+.wrapper {
+    position: relative;
+    margin-top: 10svh;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Envelope */
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 200px;
+    background: var(--env-color);
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    cursor: pointer;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    z-index: 20;
+    border-top: 110px solid var(--env-dark);
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    transform-origin: top;
+    transition: transform 0.6s ease;
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    z-index: 15;
+    border-bottom: 100px solid var(--env-color);
+    border-left: 160px solid #ff7b7e;
+    border-right: 160px solid #ff7b7e;
+    border-radius: 0 0 15px 15px;
+}
+
+/* Letter */
+.letter {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 80%;
+    background: var(--paper-white);
+    padding: 20px 15px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    transition: 0.8s ease;
+    z-index: 5;
+}
+
+.letter::-webkit-scrollbar {
+    display: none;
+}
+
+/* OPEN STATE */
+.wrapper.open .letter {
+    bottom: -360px;
+    height: 75svh;
+    max-height: 75svh;
+    z-index: 30;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+}
+
+.wrapper.open .envelope::before {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+/* Text */
+.letter-content h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.9rem;
+    color: var(--env-dark);
+    text-align: center;
+    margin: 0;
+}
+
+.letter-content p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 15px 0;
+    color: var(--text-color);
+}
+
+/* Collage */
+.collage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.collage img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Heart */
+.heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    z-index: 25;
+    transition: opacity 0.4s;
+}
+
+.wrapper.open .heart {
+    opacity: 0;
+}
+
+/* Instruction */
+.tap-instruction {
+    position: absolute;
+    bottom: -45px;
+    width: 100%;
+    text-align: center;
+    font-size: 0.7rem;
+    color: white;
+    text-transform: uppercase;
+}
+
+/* Mobile tweaks */
+@media (max-width: 600px) {
+    .wrapper {
+        margin-top: 8svh;
+    }
+
+    .wrapper.open .letter {
+        width: 92vw;
+        bottom: -380px;
+        height: 78svh;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bdayMusic" loop preload="auto">
+    <source src="bday.mp3" type="audio/mpeg">
+</audio>
+
+<div class="wrapper" id="mainWrapper" onclick="openMe()">
+    <div class="envelope">
+        <div class="heart">❤️</div>
+
+        <div class="letter">
+            <div class="letter-content">
+                <h1>To My Dearest Ain,</h1>
+
+                <p>Happy Birthday! 🎂</p>
+
+                <p>Selamat hari lahir my sweetheart yang ke-24❤️! Alhamdulillah dalam sedar tak sedar kita dah masuk alam dewasa ni banyak yang kita lalui bersama dari zaman study selalu iftar sama-sama, food hunting area Perlis sampai ke waktu awak konvo saya dapat officially jumpa family awak dan tunjukkan hasrat nak bersama awak hingga ke akhir hayat🥹.</p>
+
+                <p>Awaknya terima kasih sebab setia bersama saya dikala waktu susah dan senang. Even waktu saya sakit pun awak datang ziarah saya dekat hospital, saya hargai sangat relationship kita💝.</p>
+
+                <p>Sepanjang perkenalan kita selama 3 tahun 1 bulan 13 hari, saya sangat bersyukur dapat bertemu seorang wanita yang bukan sahaja jelita menawan, tapi pandai menjaga diri, agama dan sentiasa berusaha untuk capai impian awak.</p>
+
+                <p><em>In your smile, I find my world, in your heart, my dreams unfurled 🌹</em></p>
+
+                <div class="collage">
+                    <img src="p1.jpg">
+                    <img src="p2.jpg">
+                    <img src="p3.jpg">
+                    <img src="p4.jpg">
+                </div>
+
+                <p>Saya doakan semoga Ain dimurahkan rezeki, dipanjangkan umur dan sentiasa dalam rahmat-Nya. InsyaAllah kita berjuang sama-sama untuk menghalalkan cinta ini.</p>
+
+                <p style="font-family:'Dancing Script'; font-size:1.6rem; text-align:center;">
+                    Love, Yours Truly<br>Emiaw 💕
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="tap-instruction">Tap to open your surprise</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+function openMe() {
+    const wrapper = document.getElementById('mainWrapper');
+    const music = document.getElementById('bdayMusic');
+    const letter = document.querySelector('.letter');
+
+    if (!wrapper.classList.contains('open')) {
+        wrapper.classList.add('open');
+        letter.scrollTop = 0;
+
+        music.play().catch(() => {});
+
+        confetti({
+            particleCount: 150,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#ff8e91', '#ffafbd', '#ffffff']
+        });
+    } else {
+        wrapper.classList.remove('open');
+        music.pause();
+    }
+}
+</script>
+
+</body>
+</html>
